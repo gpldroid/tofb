@@ -1,0 +1,12 @@
+{
+  "name": "MotivAI Publisher",
+  "short_name": "MotivAI",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "إنشاء بطاقات تحفيزية عربية ومشاركتها أسبوعياً.",
+  "icons": []
+}

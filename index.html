@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="أنشئ بطاقات تحفيزية عربية واحفظها وشاركها أسبوعياً.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>MotivAI Publisher</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><div><strong>MotivAI Publisher</strong><small>إلهام أسبوعي، بتصميمك</small></div></div>
+    <button id="installBtn" class="ghost" hidden>تثبيت التطبيق</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">استمر. تقدّم. أَلهم.</p>
+      <h1>حوّل فكرة إيجابية<br>إلى بطاقة تستحق المشاركة.</h1>
+      <p class="muted">أنشئ تصميماً تحفيزياً بالعربية، ثم احفظه أو شاركه على Facebook.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel controls">
+        <h2>إنشاء بطاقة</h2>
+        <label for="quote">العبارة التحفيزية</label>
+        <textarea id="quote" rows="3" maxlength="180">كل خطوة صغيرة تقرّبك من الحلم الكبير.</textarea>
+        <div class="actions compact">
+          <button id="randomBtn" class="secondary">اقترح عبارة</button>
+          <button id="clearBtn" class="text-btn">مسح</button>
+        </div>
+
+        <label for="author">التوقيع (اختياري)</label>
+        <input id="author" maxlength="50" placeholder="مثلاً: رسالة اليوم">
+
+        <label>نمط التصميم</label>
+        <div class="themes" role="group" aria-label="نمط التصميم">
+          <button class="theme active" data-theme="midnight" aria-label="ليلي"><span class="swatch midnight"></span>ليلي</button>
+          <button class="theme" data-theme="sunrise" aria-label="شروق"><span class="swatch sunrise"></span>شروق</button>
+          <button class="theme" data-theme="forest" aria-label="طبيعة"><span class="swatch forest"></span>طبيعة</button>
+          <button class="theme" data-theme="rose" aria-label="وردي"><span class="swatch rose"></span>وردي</button>
+        </div>
+
+        <label for="scheduleDay">يوم التذكير الأسبوعي</label>
+        <select id="scheduleDay">
+          <option value="1">الاثنين</option><option value="2">الثلاثاء</option>
+          <option value="3">الأربعاء</option><option value="4">الخميس</option>
+          <option value="5">الجمعة</option><option value="6">السبت</option>
+          <option value="0">الأحد</option>
+        </select>
+        <button id="reminderBtn" class="secondary full">تفعيل تذكير أسبوعي</button>
+        <p id="reminderStatus" class="hint">التذكير يعمل عند فتح التطبيق؛ المتصفحات لا تضمن تشغيل مهام أسبوعية بالخلفية على الهاتف.</p>
+
+        <div class="actions">
+          <button id="downloadBtn" class="primary">حفظ الصورة</button>
+          <button id="shareBtn" class="secondary">مشاركة</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-head"><h2>معاينة البطاقة</h2><span>1080 × 1350</span></div>
+        <div class="poster-wrap">
+          <canvas id="poster" width="1080" height="1350" aria-label="معاينة البطاقة التحفيزية"></canvas>
+        </div>
+        <p class="hint">هذه النسخة تنشئ تصاميم محلية جاهزة للمشاركة، ولا تستخدم مولّد صور سحابياً مدفوعاً.</p>
+      </div>
+    </section>
+
+    <section class="panel history">
+      <div class="history-head"><div><h2>سجل البطاقات</h2><p class="muted">آخر البطاقات التي أنشأتها على هذا الجهاز.</p></div><button id="clearHistoryBtn" class="text-btn">مسح السجل</button></div>
+      <div id="historyList" class="history-list"><p class="muted">لا توجد بطاقات محفوظة بعد.</p></div>
+    </section>
+
+    <section class="notice">
+      <strong>مهم بخصوص Facebook</strong>
+      <p>يمكنك مشاركة الصورة يدوياً إلى حسابك الشخصي من نافذة المشاركة في الهاتف. واجهة Meta الرسمية لا تتيح النشر الآلي إلى الملفات الشخصية العادية؛ النشر الآلي الرسمي يخص الصفحات المؤهلة وبصلاحيات Meta.</p>
+    </section>
+  </main>
+
+  <footer>MotivAI Publisher · يعمل محلياً على جهازك</footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>
